@@ -1,0 +1,5 @@
+# Time Tools example
+# Formats values supplied by the calling program.
+fn format_time(hour, minute) {
+    print("Time: " + hour + ":" + minute)
+}
