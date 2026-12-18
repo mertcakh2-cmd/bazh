@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101a">
+  <meta name="description" content="Meet Bazh: a friendly programming language with clean syntax, functions, arrays, structs, and explicit pointers.">
+  <title>Bazh — code without the ceremony</title>
+  <link rel="icon" href="assets/bazh-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="nav wrap">
+    <a class="brand" href="#top" aria-label="Bazh home"><img src="assets/bazh-mark.svg" alt=""><span>bazh<span class="dot">.</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a><a href="#syntax">Syntax</a><a href="https://github.com/mertcakh2-cmd/bazh">GitHub ↗</a>
+    </nav>
+    <a class="nav-cta" href="#install">Get started <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> BAZH 0.1.0 · EARLY ACCESS</div>
+        <h1>Big ideas.<br><span class="gradient-text">Less syntax.</span></h1>
+        <p class="hero-lead">Meet Bazh — a friendly little programming language with Python-like readability, C-style blocks, and pointers when you need them.</p>
+        <div class="hero-actions"><a class="button primary" href="#install">Install Bazh <span>↓</span></a><a class="button secondary" href="https://github.com/mertcakh2-cmd/bazh">Explore the source ↗</a></div>
+        <div class="hero-meta"><span><i class="meta-dot green"></i> Open source · MIT</span><span><i class="meta-dot violet"></i> Python-powered interpreter</span></div>
+      </div>
+      <div class="code-window" aria-label="Bazh code example">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>hello.bzh</span><span class="file-pill">.bzh</span></div>
+        <pre><code><span class="line-no">01</span> <span class="kw">fn</span> <span class="fn">greet</span>(name) {
+<span class="line-no">02</span>   <span class="kw">return</span> <span class="str">"Hey, "</span> + name
+<span class="line-no">03</span> }
+<span class="line-no">04</span>
+<span class="line-no">05</span> <span class="kw">let</span> language = <span class="str">"Bazh"</span>
+<span class="line-no">06</span> <span class="kw">var</span> score = <span class="num">100</span>
+<span class="line-no">07</span> <span class="kw">let</span> score_ptr = <span class="op">&amp;</span>score
+<span class="line-no">08</span>
+<span class="line-no">09</span> <span class="fn">print</span>(greet(language))
+<span class="line-no">10</span> <span class="fn">print</span>(<span class="op">*</span>score_ptr)</code></pre>
+        <div class="code-output"><span class="output-label">OUTPUT</span><span>Hey, Bazh</span><span>100</span><span class="cursor">▍</span></div>
+      </div>
+      <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+    </section>
+
+    <section class="ticker"><div class="ticker-inner"><span>READABLE BY DEFAULT</span><b>✳</b><span>FUNCTIONS THAT FLOW</span><b>✳</b><span>POINTERS INCLUDED</span><b>✳</b><span>OPEN SOURCE ALWAYS</span><b>✳</b><span>READABLE BY DEFAULT</span></div></section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><div class="eyebrow">WHY BAZH?</div><h2>Familiar ideas.<br><span class="muted-gradient">A fresh start.</span></h2><p>Bazh takes inspiration from languages you already know and keeps the first steps approachable.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large"><div class="feature-icon purple">{ }</div><div><h3>Readable syntax</h3><p>Write clean code with simple declarations, familiar expressions, and blocks that are easy to scan.</p></div><div class="mini-code"><span class="kw">let</span> message = <span class="str">"hello"</span><br><span class="fn">print</span>(message)</div></article>
+        <article class="feature-card"><div class="feature-icon cyan">ƒ</div><h3>Functions first</h3><p>Define reusable logic, return values, and call functions recursively.</p></article>
+        <article class="feature-card"><div class="feature-icon pink">&amp;*</div><h3>Explicit pointers</h3><p>Learn references with <code>&amp;</code> and dereference with <code>*</code> using managed memory-safe references.</p></article>
+        <article class="feature-card"><div class="feature-icon orange">[ ]</div><h3>Useful building blocks</h3><p>Arrays, loops, structs, conditions, and built-ins are ready for small projects.</p></article>
+        <article class="feature-card feature-wide"><div class="feature-icon green">⌘</div><div><h3>Runs where Python runs</h3><p>The prototype uses a lightweight Python interpreter with no third-party runtime packages. Use the CLI or run it in Docker.</p></div><span class="feature-tag">PYTHON 3.10+</span></article>
+      </div>
+    </section>
+
+    <section class="syntax-section" id="syntax"><div class="wrap syntax-layout">
+      <div class="section-heading"><div class="eyebrow">A TASTE OF BAZH</div><h2>Less noise.<br><span class="muted-gradient">More making.</span></h2><p>From a tiny function to a loop over data, the syntax stays consistent.</p><a class="text-link" href="https://github.com/mertcakh2-cmd/bazh/tree/main/examples">Browse examples ↗</a></div>
+      <div class="syntax-code"><div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>starter.bzh</span><span class="file-pill">EXAMPLE</span></div><pre><code><span class="kw">struct</span> <span class="type">Player</span> {
+    name: string
+    level: int
+}
+
+<span class="kw">fn</span> <span class="fn">level_up</span>(player) {
+    player.level += <span class="num">1</span>
+}
+
+<span class="kw">let</span> hero = Player(<span class="str">"Nova"</span>, <span class="num">7</span>)
+level_up(hero)
+<span class="fn">print</span>(hero.name, hero.level)</code></pre><div class="syntax-note"><span class="check">✓</span> Easy to read. Easy to change.</div></div>
+    </div></section>
+
+    <section class="section install-section wrap" id="install">
+      <div class="section-heading centered"><div class="eyebrow">READY WHEN YOU ARE</div><h2>One command.<br><span class="gradient-text">Your first line.</span></h2><p>Install on Termux, Linux, or macOS with Python 3.10+.</p></div>
+      <div class="install-command"><div><span class="terminal-prompt">$</span><code>curl -fsSL https://raw.githubusercontent.com/mertcakh2-cmd/bazh/main/install.sh | bash</code></div><button class="copy-button" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/mertcakh2-cmd/bazh/main/install.sh | bash" aria-label="Copy install command">Copy</button></div>
+      <div class="install-foot"><span>Then run <code>bazh --version</code></span><span>Need Python 3.10+ and curl</span></div>
+      <div class="docker-card"><div><div class="eyebrow">PREFER CONTAINERS?</div><h3>Run Bazh with Docker</h3><p>The GitHub Actions workflow builds and publishes the image to GHCR.</p></div><div class="docker-command"><code>docker run --rm -it ghcr.io/mertcakh2-cmd/bazh:latest</code><button type="button" data-copy="docker run --rm -it ghcr.io/mertcakh2-cmd/bazh:latest" aria-label="Copy Docker command">Copy</button></div></div>
+      <p class="small-note">Bazh 0.1.0 is an early interpreter prototype. Type annotations are accepted but not enforced; pointers are managed references, not raw memory addresses.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/bazh-mark.svg" alt=""><span>bazh<span class="dot">.</span></span></a><span>Made for curious minds. · MIT License</span><a href="https://github.com/mertcakh2-cmd/bazh">GitHub ↗</a></div></footer>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          const old = button.textContent;
+          button.textContent = 'Copied!';
+          setTimeout(() => { button.textContent = old; }, 1400);
+        } catch {
+          button.textContent = 'Select command';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

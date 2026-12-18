@@ -1,0 +1,7 @@
+# Pointers refer to a variable's storage cell.
+var score = 10
+let score_pointer = &score
+
+print("before:", *score_pointer)
+*score_pointer = 99
+print("after:", score)

@@ -1,0 +1,9 @@
+struct Point {
+    x: int
+    y: int
+}
+
+let origin = Point(0, 0)
+origin.x = 12
+origin.y = 8
+print(origin)
