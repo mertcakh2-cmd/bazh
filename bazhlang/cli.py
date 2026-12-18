@@ -24,41 +24,8 @@ def run_file(path: Path, check_only: bool = False) -> int:
 
 
 def repl() -> int:
-    interpreter = Interpreter()
-    print(f"Bazh {__version__} — type 'exit' to quit")
-    buffer: list[str] = []
-    depth = 0
-    while True:
-        try:
-            line = input("... " if depth else "bazh> ")
-        except EOFError:
-            print()
-            return 0
-        except KeyboardInterrupt:
-            print("\nUse exit to quit.")
-            buffer.clear()
-            depth = 0
-            continue
-        if not buffer and line.strip() in ("exit", "quit"):
-            return 0
-        buffer.append(line)
-        try:
-            depth = sum(1 if t.value == "{" else -1 if t.value == "}" else 0
-                        for t in tokenize("\n".join(buffer)) if t.kind == "SYMBOL")
-        except BazhError as exc:
-            print(f"Syntax error: {exc}", file=sys.stderr)
-            buffer.clear()
-            depth = 0
-            continue
-        if depth > 0:
-            continue
-        source = "\n".join(buffer)
-        try:
-            interpreter.run(source)
-        except BazhError as exc:
-            print(f"Error: {exc}", file=sys.stderr)
-        buffer.clear()
-        depth = 0
+    from .shell import run_repl
+    return run_repl(Interpreter(), __version__, tokenize, BazhError)
 
 
 def main(argv: list[str] | None = None) -> int:
