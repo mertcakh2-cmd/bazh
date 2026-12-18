@@ -1,0 +1,7 @@
+[plugin]
+name = "example-hello"
+version = "1.0.0"
+description = "A simple hello world plugin"
+author = "Bazh Community"
+entry = "src/main.bzh"
+license = "MIT"

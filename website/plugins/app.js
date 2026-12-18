@@ -1,1 +1,52 @@
-(()=>{"use strict";const list=document.querySelector("#catalogue"),input=document.querySelector("#search"),status=document.querySelector("#status"),empty=document.querySelector("#empty");let items=[];function render(){const q=input.value.trim().toLowerCase(),shown=items.filter(x=>`${x.name} ${x.description} ${x.author}`.toLowerCase().includes(q));list.replaceChildren();for(const p of shown){const card=document.createElement("article");card.className="plugin";const h=document.createElement("h2");h.textContent=String(p.name).slice(0,64);const d=document.createElement("p");d.textContent=String(p.description||"").slice(0,240);const m=document.createElement("div");m.className="meta";m.textContent=`v${p.version||"?"} · ${p.author||"community"}`;const a=document.createElement("a");a.textContent="Source repository ↗";try{const u=new URL(p.repository);a.href=u.protocol==="https:"&&u.hostname==="github.com"?u.href:"#";}catch{a.href="#";}a.rel="noopener noreferrer";card.append(h,d,m,a);list.append(card);}empty.hidden=shown.length>0;status.textContent=`${shown.length} plugin(s) · static catalogue`;}fetch("registry.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(x=>{if(!Array.isArray(x))throw Error();items=x.filter(p=>p&&typeof p.name==="string"&&typeof p.repository==="string");render();}).catch(()=>{items=[];render();status.textContent="Catalogue is empty or unavailable; no app server is needed.";});input.addEventListener("input",render);})();
+const container = document.querySelector("#plugins");
+const search = document.querySelector("#search");
+let plugins = [];
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+  );
+}
+
+function render() {
+  const query = search.value.toLowerCase();
+  const matches = plugins.filter(p =>
+    (p.name + " " + p.description).toLowerCase().includes(query)
+  );
+
+  container.innerHTML = matches.length
+    ? matches.map(p => `
+      <article class="plugin">
+        <span class="tag">PLUGIN · ${escapeHTML(p.version)}</span>
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.description)}</p>
+        <a href="https://github.com/mertcakh2-cmd/bazh">View source ↗</a>
+      </article>`).join("")
+    : "<article class='plugin'>No plugins found.</article>";
+}
+
+fetch("../../plugins/registry.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Registry unavailable");
+    return response.json();
+  })
+  .then(data => {
+    plugins = data.plugins || [];
+    render();
+  })
+  .catch(() => {
+    container.textContent = "Could not load the plugin catalogue.";
+  });
+
+search.addEventListener("input", render);
+
+document.querySelector("#copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(
+      "python -m bazhlang.plugins example-hello"
+    );
+    document.querySelector("#copy").textContent = "COPIED!";
+  } catch {
+    document.querySelector("#copy").textContent = "COPY UNAVAILABLE";
+  }
+});
