@@ -1,0 +1,14 @@
+{
+  "name": "Bazh",
+  "package": "bazh-lang",
+  "version": "0.1.0",
+  "language": "Bazh",
+  "file_extension": ".bzh",
+  "runtime": "Python 3.10+",
+  "license": "MIT",
+  "repository": "https://github.com/mertcakh2-cmd/bazh",
+  "website": "https://mertcakh2-cmd.github.io/bazh/",
+  "documentation": "https://mertcakh2-cmd.github.io/bazh/docs/",
+  "plugins": "https://mertcakh2-cmd.github.io/bazh/plugins/",
+  "plugin_format": "Bazh source only"
+}

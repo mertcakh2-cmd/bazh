@@ -1,0 +1,6 @@
+{
+  "name": "example-hello",
+  "version": "1.0.0",
+  "description": "A tiny example Bazh plugin",
+  "entry": "main.bzh"
+}

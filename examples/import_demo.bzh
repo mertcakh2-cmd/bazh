@@ -1,0 +1,2 @@
+import math_tools
+print("Square of 9:", square(9))

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import __version__
 from .interpreter import BazhError, Interpreter, Parser, tokenize
+from .modules import configure_imports
 
 
 def run_file(path: Path, check_only: bool = False) -> int:
@@ -16,7 +17,9 @@ def run_file(path: Path, check_only: bool = False) -> int:
             Parser(source).parse()
             print(f"OK: {path} is valid Bazh syntax")
             return 0
-        Interpreter().run(source)
+        interpreter = Interpreter()
+        configure_imports(interpreter, path.parent)
+        interpreter.run(source)
         return 0
     except (OSError, BazhError) as exc:
         print(f"bazh: {exc}", file=sys.stderr)
@@ -25,10 +28,16 @@ def run_file(path: Path, check_only: bool = False) -> int:
 
 def repl() -> int:
     from .shell import run_repl
-    return run_repl(Interpreter(), __version__, tokenize, BazhError)
+    interpreter = Interpreter()
+    configure_imports(interpreter, Path.cwd())
+    return run_repl(interpreter, __version__, tokenize, BazhError)
 
 
 def main(argv: list[str] | None = None) -> int:
+    actual_argv = list(sys.argv[1:] if argv is None else argv)
+    if actual_argv and actual_argv[0] == 'plugin':
+        from .plugins import main as plugin_main
+        return plugin_main(actual_argv[1:])
     parser = argparse.ArgumentParser(prog="bazh", description="The friendly Bazh programming language")
     parser.add_argument("--version", action="version", version=f"Bazh {__version__}")
     parser.add_argument("--check", action="store_true", help="check syntax without running the file")

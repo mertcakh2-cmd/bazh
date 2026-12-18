@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bazh Docs — Learn. Build. Extend.</title><link rel="stylesheet" href="style.css"></head><body><header><a href="../">◈ BAZH.</a><nav><a href="../">Home</a><a href="../plugins/">Plugins</a><a href="https://github.com/mertcakh2-cmd/bazh">GitHub</a></nav></header><section class="hero"><small>THE DEVELOPER HANDBOOK</small><h1>Learn the language.<br><em>Build what’s next.</em></h1><p>A practical guide to syntax, functions, structs, imports, the terminal, and plugins.</p></section><div class="layout"><aside><a href="#start">Start</a><a href="#syntax">Syntax</a><a href="#imports">Imports</a><a href="#plugins">Plugins</a><a href="#build">Build a plugin</a><a href="#security">Security</a></aside><article>
+<section id="start"><h2>Install</h2><pre>git clone https://github.com/mertcakh2-cmd/bazh.git
+cd bazh
+python3 -m pip install .
+bazh examples/hello.bzh</pre></section>
+<section id="syntax"><h2>Language basics</h2><pre>let name = "Nova"
+var score = 42
+const title = "Bazh"
+fn double(value) {
+    return value * 2
+}
+if score > 10 {
+    print(double(score))
+}</pre><p>Type annotations are documentation hints in this prototype, not statically enforced.</p></section>
+<section id="imports"><h2>Import a module</h2><p>Put <code>tools.bzh</code> beside your program:</p><pre>fn double(value) {
+    return value * 2
+}</pre><p>Then use it from <code>main.bzh</code>:</p><pre>import tools
+print(double(21))</pre><p>Modules execute in the current interpreter global scope and load once per session.</p></section>
+<section id="plugins"><h2>Plugin commands</h2><pre>bazh plugin search
+bazh plugin install owner/repository
+bazh plugin install ./local-plugin
+bazh plugin list
+bazh plugin info plugin-name
+bazh plugin remove plugin-name</pre></section>
+<section id="build"><h2>Create a plugin</h2><p>Create <code>hello-tools/bazh-plugin.json</code>:</p><pre>{
+  "name": "hello-tools",
+  "version": "1.0.0",
+  "description": "Example helper",
+  "entry": "main.bzh"
+}</pre><p>Create <code>hello-tools/main.bzh</code>:</p><pre>fn hello(name) {
+    print("Hello, " + name + "!")
+}</pre><p>Install it with <code>bazh plugin install ./hello-tools</code>, then use <code>import hello-tools</code>.</p></section>
+<section id="security"><h2>Security model</h2><p>Packages are source-only: the installer validates metadata, rejects unsafe archive paths, limits package sizes, and copies only <code>.bzh</code> files plus the JSON manifest. It never runs install scripts or Python code. The current runtime does not expose shell, arbitrary filesystem, or network APIs to plugins. This reduces risk but is not a guarantee that every future plugin or runtime version is risk-free. Review source before installing.</p></section>
+<footer><a href="../">Bazh</a> · <a href="../plugins/">Plugin catalogue</a> · MIT License</footer></article></div></body></html>

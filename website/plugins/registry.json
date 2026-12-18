@@ -1,0 +1,9 @@
+[
+  {
+    "name": "example-hello",
+    "version": "1.0.0",
+    "author": "Bazh examples",
+    "description": "A tiny example plugin showing the source-only package format.",
+    "repository": "https://github.com/mertcakh2-cmd/bazh/tree/main/plugins/example-hello"
+  }
+]
