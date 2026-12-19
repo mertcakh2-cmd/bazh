@@ -2,13 +2,12 @@ FROM python:3.12-slim
 
 WORKDIR /plugin
 
-COPY bazh-plugin.toml .
-COPY src ./src
+COPY bazh-plugin.toml /plugin/bazh-plugin.toml
+COPY src/ /plugin/src/
 
-# Validate package metadata without executing plugin source.
-RUN python -c "import pathlib,tomllib; p=pathlib.Path('bazh-plugin.toml'); d=tomllib.loads(p.read_text()); m=d['plugin']; assert m['name']=='plugin-util'; assert pathlib.Path(m['entry']).is_file(); print('Bazh plugin package validated')"
+RUN python -c "import pathlib,tomllib; d=tomllib.loads(pathlib.Path('/plugin/bazh-plugin.toml').read_text()); p=d['plugin']; assert p['name']=='plugin-util'; assert pathlib.Path('/plugin',p['entry']).is_file(); print('Plugin validated')"
 
 LABEL org.opencontainers.image.title="Bazh Plugin Util"
-LABEL org.opencontainers.image.description="Source-only Bazh utility plugin"
+LABEL org.opencontainers.image.source="https://github.com/mertcakh2-cmd/bazh"
 
-CMD ["python", "-c", "print('Plugin package is ready. Run it with a compatible Bazh interpreter.')"]
+CMD ["python", "-c", "print('Bazh plugin package ready')"]
