@@ -1,4 +1,4 @@
-name: Build and deploy website
+name: Build and deploy Bazh website
 
 on:
   push:
@@ -17,19 +17,73 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate website
+
+      - name: Validate website and local links
         run: |
-          test -s website/index.html
-          test -s website/style.css
-          test -s website/assets/main.js
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          root = Path("website")
+          required = [
+              "index.html",
+              "style.css",
+              "assets/main.js",
+              "docs/index.html",
+              "plugins/index.html",
+              "plugins/style.css",
+              "plugins/app.js",
+              "plugins/registry.json",
+          ]
+
+          for name in required:
+              p = root / name
+              if not p.is_file() or not p.stat().st_size:
+                  raise SystemExit(f"Missing website file: {p}")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("href", "src") and value:
+                          self.urls.append(value)
+
+          errors = []
+          for page in root.rglob("*.html"):
+              parser = Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for value in parser.urls:
+                  parsed = urlsplit(value)
+                  if parsed.scheme or value.startswith("//") or not parsed.path:
+                      continue
+                  target = (page.parent / parsed.path).resolve()
+                  if parsed.path.startswith("/"):
+                      target = (root / parsed.path.lstrip("/")).resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.is_file():
+                      errors.append(f"{page}: missing {value}")
+
+          if errors:
+              raise SystemExit("\n".join(errors))
+
+          print("Website files and local links validated.")
+          PY
 
   deploy:
-    if: github.event_name != "pull_request"
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     environment:

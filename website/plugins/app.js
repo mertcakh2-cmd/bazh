@@ -3,50 +3,53 @@ const search = document.querySelector("#search");
 let plugins = [];
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c =>
+  return String(value ?? "").replace(/[&<>"']/g, c =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
   );
 }
 
 function render() {
-  const query = search.value.toLowerCase();
+  const query = (search?.value || "").toLowerCase();
+
   const matches = plugins.filter(p =>
-    (p.name + " " + p.description).toLowerCase().includes(query)
+    `${p.name || ""} ${p.description || ""}`.toLowerCase().includes(query)
   );
 
   container.innerHTML = matches.length
     ? matches.map(p => `
       <article class="plugin">
-        <span class="tag">PLUGIN · ${escapeHTML(p.version)}</span>
+        <span class="tag">PLUGIN · ${escapeHTML(p.version || "unknown")}</span>
         <h3>${escapeHTML(p.name)}</h3>
         <p>${escapeHTML(p.description)}</p>
-        <a href="https://github.com/mertcakh2-cmd/bazh">View source ↗</a>
+        <a href="${escapeHTML(p.repository || "https://github.com/mertcakh2-cmd/bazh")}">View source ↗</a>
       </article>`).join("")
     : "<article class='plugin'>No plugins found.</article>";
 }
 
-fetch("../../plugins/registry.json")
+fetch("./registry.json")
   .then(response => {
     if (!response.ok) throw new Error("Registry unavailable");
     return response.json();
   })
   .then(data => {
-    plugins = data.plugins || [];
+    plugins = Array.isArray(data) ? data : (data.plugins || []);
     render();
   })
-  .catch(() => {
+  .catch(error => {
+    console.error(error);
     container.textContent = "Could not load the plugin catalogue.";
   });
 
-search.addEventListener("input", render);
+search?.addEventListener("input", render);
 
-document.querySelector("#copy").addEventListener("click", async () => {
+document.querySelector("#copy")?.addEventListener("click", async () => {
+  const button = document.querySelector("#copy");
   try {
     await navigator.clipboard.writeText(
-      "python -m bazhlang.plugins example-hello"
+      "bazh plugin install ./plugins/example-hello"
     );
-    document.querySelector("#copy").textContent = "COPIED!";
+    button.textContent = "COPIED!";
   } catch {
-    document.querySelector("#copy").textContent = "COPY UNAVAILABLE";
+    button.textContent = "COPY UNAVAILABLE";
   }
 });
