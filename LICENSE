@@ -1,21 +1,47 @@
-MIT License
+BAZH COMMUNITY LICENSE
+Version 1.0 — 19 December 2026
 
-Copyright (c) 2026 Bazh contributors
+Copyright (c) 2026 Bazh Project Contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. GRANT
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Permission is hereby granted to any person obtaining a copy of this
+software and associated documentation files (the "Software") to use,
+study, modify, and redistribute the Software, subject to the terms below.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. CONDITIONS
+
+Redistributions of source code must retain this license notice.
+
+Redistributions in binary form must reproduce this notice in the
+documentation or other materials provided with the distribution.
+
+Modified versions must clearly indicate that they have been modified
+and must not falsely claim to be official releases of the Bazh project.
+
+3. PROJECT IDENTITY
+
+The names "Bazh" and its official logos are project identity assets.
+This license does not grant permission to impersonate the official
+project or imply endorsement by its maintainers.
+
+4. CONTRIBUTIONS
+
+Unless a separate written agreement states otherwise, contributions
+submitted intentionally for inclusion in the project are licensed
+under these same terms.
+
+5. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE
+OR ITS USE.
+
+6. THIRD-PARTY MATERIAL
+
+Third-party components remain subject to their own licenses.
+This license does not replace or override those licenses.

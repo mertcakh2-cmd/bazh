@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="32" viewBox="0 0 150 32">
+<defs><linearGradient id="g"><stop stop-color="#76e7df"/><stop offset="1" stop-color="#a18cff"/></linearGradient></defs>
+<rect width="150" height="32" rx="7" fill="#101827"/>
+<rect width="4" height="32" rx="2" fill="url(#g)"/>
+<text x="15" y="21" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#fff">✦ BAZH</text>
+<text x="82" y="21" font-family="Arial,sans-serif" font-size="10" fill="#76e7df">PROJECT</text>
+</svg>
