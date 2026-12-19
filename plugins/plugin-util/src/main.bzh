@@ -1,0 +1,10 @@
+# Plugin Util
+# Starter utility functions for Bazh projects.
+
+fn greet(name) {
+    print("Hello, " + name + "!")
+}
+
+fn show_version() {
+    print("Plugin Util 1.0.0")
+}

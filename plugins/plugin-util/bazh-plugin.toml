@@ -1,0 +1,7 @@
+[plugin]
+name = "plugin-util"
+version = "1.0.0"
+description = "Utilities and helpers for Bazh projects."
+author = "Bazh Community"
+entry = "src/main.bzh"
+license = "Bazh Community License 1.0"

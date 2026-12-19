@@ -1,3 +1,15 @@
+
+<div align="center">
+
+![Bazh](website/assets/badges/bazh.svg)
+![Packages](website/assets/badges/packages.svg)
+![Terminal](website/assets/badges/terminal.svg)
+
+[![Package Registry](https://img.shields.io/badge/package%20manager-Bazh%20PM-76e7df?style=for-the-badge)](packages/registry.json)
+[![License](https://img.shields.io/badge/license-Bazh%20Community-9b8cff?style=for-the-badge)](LICENSE)
+
+</div>
+
 <div align="center">
 
 # ✦ BAZH
@@ -74,3 +86,26 @@ Issues and pull requests are welcome!
 ## 📜 License
 
 See the repository's `LICENSE` file.
+
+
+## Bazh Package Manager
+
+```bash
+bazh find plugin-util
+bazh install plugin-util
+bazh upgradable
+bazh upgrade
+```
+
+Package metadata is stored in `packages/registry.json`.
+
+## Plugin Docker
+
+Build the plugin validation image:
+
+```bash
+docker build -t bazh-plugin-util plugins/plugin-util
+docker run --rm bazh-plugin-util
+```
+
+The container validates the package manifest. It does not execute Bazh source.

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "name": "plugin-util",
+      "version": "1.0.0",
+      "description": "Utilities and helper functions for Bazh projects.",
+      "tags": ["utility", "helpers", "tools"],
+      "source": "mertcakh2-cmd/bazh",
+      "path": "plugins/plugin-util"
+    },
+    {
+      "name": "example-hello",
+      "version": "1.0.0",
+      "description": "A simple Hello World plugin.",
+      "tags": ["example", "starter"],
+      "source": "mertcakh2-cmd/bazh",
+      "path": "plugins/example-hello"
+    },
+    {
+      "name": "time-tools",
+      "version": "1.0.0",
+      "description": "Time formatting utilities.",
+      "tags": ["time", "date", "utility"],
+      "source": "mertcakh2-cmd/bazh",
+      "path": "plugins/time-tools"
+    }
+  ]
+}
