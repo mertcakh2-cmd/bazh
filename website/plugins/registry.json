@@ -1,9 +1,17 @@
-[
-  {
-    "name": "example-hello",
-    "version": "1.0.0",
-    "author": "Bazh examples",
-    "description": "A tiny example plugin showing the source-only package format.",
-    "repository": "https://github.com/mertcakh2-cmd/bazh/tree/main/plugins/example-hello"
-  }
-]
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "name": "example-hello",
+      "version": "1.0.0",
+      "description": "A simple hello world plugin",
+      "source": "mertcakh2-cmd/bazh"
+    },
+    {
+      "name": "time-tools",
+      "version": "1.0.0",
+      "description": "Time formatting example",
+      "source": "mertcakh2-cmd/bazh"
+    }
+  ]
+}

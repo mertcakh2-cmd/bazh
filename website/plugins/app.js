@@ -1,52 +1,62 @@
-const container = document.querySelector("#plugins");
-const search = document.querySelector("#search");
-let plugins = [];
+const list = document.querySelector("#plugin-list");
+const search = document.querySelector("#plugin-search");
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c =>
-    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
-  );
+async function loadPlugins() {
+    if (!list) return;
+
+    try {
+        const response = await fetch("./registry.json");
+        if (!response.ok) throw new Error("Registry unavailable");
+
+        const data = await response.json();
+        const plugins = Array.isArray(data) ? data : data.plugins || [];
+
+        function render(query = "") {
+            list.replaceChildren();
+
+            const filtered = plugins.filter(plugin =>
+                JSON.stringify(plugin).toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (!filtered.length) {
+                list.textContent = "No plugins found.";
+                return;
+            }
+
+            filtered.forEach(plugin => {
+                const card = document.createElement("article");
+                card.className = "plugin-card";
+
+                const title = document.createElement("h3");
+                title.textContent = plugin.name || plugin.id || "Unnamed plugin";
+
+                const description = document.createElement("p");
+                description.textContent = plugin.description || "Bazh plugin";
+
+                const command = document.createElement("code");
+                command.textContent = "bazh install " + (plugin.name || plugin.id || "");
+
+                const button = document.createElement("button");
+                button.textContent = "Copy install command";
+                button.addEventListener("click", async () => {
+                    await navigator.clipboard.writeText(command.textContent);
+                    button.textContent = "Copied!";
+                });
+
+                card.append(title, description, command, button);
+                list.appendChild(card);
+            });
+        }
+
+        render();
+
+        if (search) {
+            search.addEventListener("input", () => render(search.value));
+        }
+    } catch (error) {
+        list.textContent = "Could not load plugins. Check registry.json.";
+        console.error(error);
+    }
 }
 
-function render() {
-  const query = search.value.toLowerCase();
-  const matches = plugins.filter(p =>
-    (p.name + " " + p.description).toLowerCase().includes(query)
-  );
-
-  container.innerHTML = matches.length
-    ? matches.map(p => `
-      <article class="plugin">
-        <span class="tag">PLUGIN · ${escapeHTML(p.version)}</span>
-        <h3>${escapeHTML(p.name)}</h3>
-        <p>${escapeHTML(p.description)}</p>
-        <a href="https://github.com/mertcakh2-cmd/bazh">View source ↗</a>
-      </article>`).join("")
-    : "<article class='plugin'>No plugins found.</article>";
-}
-
-fetch("../../plugins/registry.json")
-  .then(response => {
-    if (!response.ok) throw new Error("Registry unavailable");
-    return response.json();
-  })
-  .then(data => {
-    plugins = data.plugins || [];
-    render();
-  })
-  .catch(() => {
-    container.textContent = "Could not load the plugin catalogue.";
-  });
-
-search.addEventListener("input", render);
-
-document.querySelector("#copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(
-      "python -m bazhlang.plugins example-hello"
-    );
-    document.querySelector("#copy").textContent = "COPIED!";
-  } catch {
-    document.querySelector("#copy").textContent = "COPY UNAVAILABLE";
-  }
-});
+loadPlugins();
