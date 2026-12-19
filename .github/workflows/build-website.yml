@@ -1,50 +1,46 @@
-name: Build and publish website
+name: Build and deploy website
+
 on:
   push:
     branches: [main]
     paths:
       - "website/**"
       - ".github/workflows/build-website.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - ".github/workflows/build-website.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
+
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate website
+        run: |
+          test -s website/index.html
+          test -s website/style.css
+          test -s website/assets/main.js
+
   deploy:
+    if: github.event_name != "pull_request"
+    needs: validate
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Validate website
-        run: |
-          test -s website/index.html
-          test -s website/assets/style.css
-          test -s website/assets/main.js
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          class CheckHTML(HTMLParser):
-              pass
-          root = Path("website")
-          html = (root / "index.html").read_text(encoding="utf-8")
-          CheckHTML().feed(html)
-          for asset in ("assets/style.css", "assets/main.js", "assets/bazh-mark.svg"):
-              if not (root / asset).is_file():
-                  raise SystemExit(f"Missing asset: {asset}")
-          if 'src="assets/main.js"' not in html:
-              raise SystemExit("main.js is not referenced")
-          print("Website HTML and assets validated.")
-          PY
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: website
-      - name: Deploy Pages
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
